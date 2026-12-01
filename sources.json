@@ -1,0 +1,18 @@
+[
+  {"zone": "monde", "name": "France 24", "url": "https://www.france24.com/fr/rss"},
+  {"zone": "monde", "name": "RFI", "url": "https://www.rfi.fr/fr/rss"},
+  {"zone": "monde", "name": "Le Monde International", "url": "https://www.lemonde.fr/international/rss_full.xml"},
+  {"zone": "monde", "name": "20 Minutes Monde", "url": "https://www.20minutes.fr/feeds/rss-monde.xml"},
+  {"zone": "monde", "name": "Courrier international", "url": "https://www.courrierinternational.com/feed/all/rss.xml"},
+  {"zone": "monde", "name": "ONU Info", "url": "https://news.un.org/feed/subscribe/fr/news/all/rss.xml"},
+  {"zone": "monde", "name": "BBC Afrique", "url": "https://feeds.bbci.co.uk/afrique/rss.xml"},
+  {"zone": "monde", "name": "BBC World (EN)", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
+
+  {"zone": "france", "name": "franceinfo", "url": "https://www.franceinfo.fr/titres.rss"},
+  {"zone": "france", "name": "Le Monde", "url": "https://www.lemonde.fr/rss/une.xml"},
+  {"zone": "france", "name": "Le Figaro", "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml"},
+  {"zone": "france", "name": "Libération", "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-une/?outputType=xml"},
+  {"zone": "france", "name": "20 Minutes", "url": "https://www.20minutes.fr/feeds/rss-une.xml"},
+  {"zone": "france", "name": "Ouest-France", "url": "https://www.ouest-france.fr/rss/france"},
+  {"zone": "france", "name": "France 3 Grand Est", "url": "https://france3-regions.franceinfo.fr/grand-est/rss"}
+]

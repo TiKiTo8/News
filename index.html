@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActuMonde — Veille de l'actualité</title>
+<style>
+:root{--bg:#f6f3ec;--panel:#fffdf8;--text:#111827;--muted:#4e5d70;--line:#e3ded2;--accent:#0369a1;--soft:#dee9ed}
+:root[data-theme=dark]{--bg:#0e141d;--panel:#161f2b;--text:#e8edf3;--muted:#9aabbf;--line:#273445;--accent:#5bbcf0;--soft:#173246}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+h1,h2,.brand b{font-family:"Iowan Old Style",Charter,Georgia,serif}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+.brand{display:block;padding:0 8px 12px;border-bottom:1px solid var(--line)}
+.brand b{font-size:22px;display:block}
+.brand small,.group,.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted)}
+.group{margin:18px 10px 6px}
+aside nav a{display:block;padding:7px 12px;border-radius:8px;border:1px solid transparent}
+aside nav a.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+#state{margin:20px 4px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--muted)}
+.wrap{margin-left:220px}
+header{position:sticky;top:0;z-index:2;display:flex;gap:12px;padding:10px 26px;background:var(--bg);border-bottom:1px solid var(--line)}
+header input{flex:1;min-width:0;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+main{padding:26px;max-width:1200px}
+.kicker{color:var(--accent)}
+h1{font-size:38px;line-height:1.1;margin:6px 0}
+h2{border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2 span{font:13px system-ui;color:var(--muted)}
+.sub{color:var(--muted);margin:0}
+.filters{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .btn.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.chips i{font-style:normal;font-size:12px;opacity:.7;margin-left:6px}
+.selects{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.selects label{font-size:12px;color:var(--muted);display:grid;gap:3px}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card img{width:100%;height:150px;object-fit:cover}
+.card .in{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:16px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.tag{font-size:12px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:1px 8px}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.foot a{color:var(--accent);font-size:14px}
+.seen h3{opacity:.55}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.list h3{margin:0 0 6px}
+.list li{margin:3px 0}
+.list small{color:var(--muted)}
+.empty{color:var(--muted);padding:30px 0}
+.more{display:block;margin:22px auto}
+@media(max-width:760px){
+ aside{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}
+ aside nav{display:flex;flex-wrap:wrap;gap:4px}.group,#state{display:none}
+ .wrap{margin:0}header,main{padding-left:14px;padding-right:14px}h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<aside>
+  <a class="brand" href="#monde"><b>ActuMonde</b><small>Veille de l'actualité</small></a>
+  <nav>
+    <div class="group">Actualités</div>
+    <a href="#monde">🌍 Monde</a>
+    <a href="#france">🇫🇷 France</a>
+    <a href="#dossiers">🗂️ Dossiers</a>
+    <div class="group">Personnel</div>
+    <a href="#favoris">🔖 Favoris</a>
+    <a href="#historique">🕘 Historique</a>
+    <div class="group">Système</div>
+    <a href="#sources">⚙️ Sources</a>
+  </nav>
+  <div id="state">Chargement…</div>
+</aside>
+<div class="wrap">
+  <header>
+    <input id="q" type="search" placeholder="Rechercher un sujet, un pays, un nom…" aria-label="Rechercher">
+    <button class="btn" id="theme" aria-label="Changer de thème">🌓</button>
+  </header>
+  <main id="main"></main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+let data = {articles: [], status: [], updated: 0}, error = '';
+let favs = load('favs', {}), history_ = load('history', []), hidden = new Set(load('hidden', []));
+let f = {cat: 'Tout', period: 0, source: ''}, shown = 30;
+
+const PAGES = {
+  monde: ['Actualité internationale', 'Le monde, au quotidien', 'Les flux de plusieurs rédactions réunis au même endroit.'],
+  france: ['Actualité nationale et régionale', 'La France, en direct', 'Politique, économie, société et Grand Est.'],
+  dossiers: ['Sujets repris', 'Dossiers du moment', 'Les sujets traités par au moins deux sources ces 48 dernières heures.'],
+  favoris: ['Personnel', 'Favoris', 'Enregistrés dans ce navigateur.'],
+  historique: ['Personnel', 'Historique', 'Les 100 derniers articles ouverts.'],
+  sources: ['Système', 'Sources', 'Décoche une source pour la masquer.']
+};
+const page = () => PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'monde';
+
+function ago(t) {
+  const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
+  if (m < 60) return `il y a ${m} min`;
+  if (m < 1440) return `il y a ${Math.floor(m / 60)} h`;
+  return `il y a ${Math.floor(m / 1440)} j`;
+}
+const visible = () => data.articles.filter(a => !hidden.has(a.source));
+const matches = a => !$('#q').value || norm(a.title + ' ' + a.summary).includes(norm($('#q').value));
+
+function card(a) {
+  const seen = history_.some(h => h.id === a.id);
+  return `<article class="card${seen ? ' seen' : ''}">
+    ${a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+    <div class="in">
+      <div class="meta"><span class="tag">${esc(a.category)}</span><span>${ago(a.date)}</span></div>
+      <div class="meta"><b>${esc(a.source)}</b></div>
+      <h3><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-open="${a.id}">${esc(a.title)}</a></h3>
+      <p>${esc(a.summary)}</p>
+      <div class="foot">
+        <button class="btn" data-fav="${a.id}" aria-pressed="${!!favs[a.id]}">${favs[a.id] ? '★ Enregistré' : '☆ Favori'}</button>
+        <a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-open="${a.id}">Lire la source ↗</a>
+      </div>
+    </div></article>`;
+}
+function grid(title, list, empty) {
+  return `<h2>${title}<span>${list.length} article${list.length > 1 ? 's' : ''}</span></h2>` +
+    (list.length ? `<div class="grid">${list.slice(0, shown).map(card).join('')}</div>` : `<p class="empty">${empty}</p>`) +
+    (list.length > shown ? '<button class="btn more" data-more>Afficher plus</button>' : '');
+}
+
+function news(zone) {
+  const all = visible().filter(a => a.zone === zone);
+  const sources = [...new Set(all.map(a => a.source))].sort((a, b) => a.localeCompare(b));
+  const base = all.filter(a => matches(a) && (!f.source || a.source === f.source) &&
+    (!f.period || a.date > Date.now() / 1000 - f.period * 3600));
+  const counts = {};
+  base.forEach(a => counts[a.category] = (counts[a.category] || 0) + 1);
+  const cats = ['Tout', ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
+  if (!cats.includes(f.cat)) cats.push(f.cat);
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`;
+  return `<div class="filters"><div class="chips">${cats.map(c =>
+      `<button class="btn${c === f.cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}<i>${c === 'Tout' ? base.length : counts[c] || 0}</i></button>`).join('')}</div>
+    <div class="selects">
+      <label>Période<select data-f="period">${opt(0, 'Toutes les dates', f.period)}${opt(24, '24 heures', f.period)}${opt(168, '7 jours', f.period)}${opt(720, '30 jours', f.period)}</select></label>
+      <label>Source<select data-f="source">${opt('', 'Toutes les sources', f.source)}${sources.map(s => opt(s, s, f.source)).join('')}</select></label>
+    </div></div>` +
+    grid('Dernières publications', base.filter(a => f.cat === 'Tout' || a.category === f.cat),
+      'Aucun article pour ces filtres.');
+}
+
+const STOP = new Set(('dans pour avec sans sous apres avant contre entre chez vers plus moins cette ces ses leur leurs dont mais comme etre sont ont fait faire tout tous toute toutes trois deux ans an jour jours direct video photos selon face lors depuis encore aussi nouveau nouvelle france francais francaise monde quoi comment pourquoi quand alors ' +
+  'the and for with from after over says').split(' '));
+function dossiers() {
+  const recent = visible().filter(a => a.date > Date.now() / 1000 - 48 * 3600);
+  const groups = [];
+  for (const a of recent) {
+    const words = new Set(norm(a.title).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !STOP.has(w)));
+    // Comparaison avec le premier article du groupe : évite les regroupements en chaîne.
+    const g = groups.find(g => {
+      const common = [...words].filter(w => g.words.has(w)).length;
+      return common >= 3 || (common >= 2 && common / Math.min(words.size, g.words.size) >= 0.5);
+    });
+    if (g) g.items.push(a); else groups.push({words, items: [a]});
+  }
+  const top = groups.map(g => ({...g, n: new Set(g.items.map(a => a.source)).size}))
+    .filter(g => g.n >= 2 && g.items.some(matches))
+    .sort((a, b) => b.n - a.n || b.items[0].date - a.items[0].date).slice(0, 20);
+  return '<h2>Repris par plusieurs rédactions</h2>' + (top.length ? top.map(g => `<section class="list">
+    <h3>${esc(g.items[0].title)}</h3><small>${g.n} sources</small><ul>${g.items.map(a =>
+    `<li><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-open="${a.id}">${esc(a.title)}</a> <small>— ${esc(a.source)}, ${ago(a.date)}</small></li>`).join('')}</ul></section>`).join('')
+    : '<p class="empty">Aucun dossier pour le moment.</p>');
+}
+
+function sourcesPage() {
+  return ['monde', 'france'].map(z => `<h2>${z === 'monde' ? 'Monde' : 'France'}</h2><section class="list">${
+    data.status.filter(s => s.zone === z).map(s => `<p><label><input type="checkbox" data-src="${esc(s.name)}"${hidden.has(s.name) ? '' : ' checked'}>
+    <b>${esc(s.name)}</b></label> ${s.ok ? `🟢 <small>${s.count} articles</small>` : `🔴 <small>${esc(s.error)}</small>`}</p>`).join('')
+    || '<p class="empty">Première mise à jour en cours…</p>'}</section>`).join('');
+}
+
+function render() {
+  const p = page(), [k, t, s] = PAGES[p];
+  let body;
+  if (p === 'monde' || p === 'france') body = news(p);
+  else if (p === 'dossiers') body = dossiers();
+  else if (p === 'favoris') body = grid('Mes favoris', Object.values(favs).filter(matches), 'Aucun favori.');
+  else if (p === 'historique') body = grid('Déjà ouverts', history_.filter(matches), 'Rien dans l\'historique.');
+  else body = sourcesPage();
+  $('#main').innerHTML = `<div class="kicker">${k}</div><h1>${t}</h1><p class="sub">${s}</p>${body}`;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + p));
+  const ok = data.status.filter(x => x.ok).length;
+  $('#state').textContent = error || (data.updated
+    ? `${ok}/${data.status.length} sources en ligne. Mis à jour ${ago(data.updated)}.`
+    : 'Première mise à jour en cours…');
+}
+
+async function refresh() {
+  try {
+    const r = await fetch('api/news');
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+    error = '';
+  } catch { error = 'Serveur injoignable.'; }
+  // Ne pas reconstruire la page pendant qu'un menu est ouvert.
+  if (document.activeElement?.tagName !== 'SELECT') render();
+  setTimeout(refresh, data.updated ? 60000 : 3000);
+}
+
+const find = id => data.articles.find(a => a.id === id) || favs[id] || history_.find(a => a.id === id);
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-cat],[data-fav],[data-open],[data-more]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.open) {
+    const a = find(d.open);
+    history_ = [a, ...history_.filter(h => h.id !== a.id)].slice(0, 100);
+    save('history', history_);
+    t.closest('.card')?.classList.add('seen');
+    return;
+  }
+  if (d.cat) { f.cat = d.cat; shown = 30; }
+  if (d.fav) { if (favs[d.fav]) delete favs[d.fav]; else favs[d.fav] = find(d.fav); save('favs', favs); }
+  if ('more' in d) shown += 30;
+  render();
+});
+document.addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.f) { f[d.f] = d.f === 'period' ? Number(e.target.value) : e.target.value; shown = 30; render(); }
+  if (d.src) { hidden[e.target.checked ? 'delete' : 'add'](d.src); save('hidden', [...hidden]); }
+});
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+$('#q').addEventListener('input', () => { shown = 30; render(); });
+$('#theme').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t; save('theme', t);
+});
+document.documentElement.dataset.theme = load('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+addEventListener('hashchange', () => { f = {cat: 'Tout', period: 0, source: ''}; shown = 30; render(); scrollTo(0, 0); });
+render();
+refresh();
+</script>
+</body>
+</html>

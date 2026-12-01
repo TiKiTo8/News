@@ -1,0 +1,12 @@
+services:
+  actumonde:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"   # accessible uniquement depuis cette machine
+    volumes:
+      - actumonde-data:/data
+      - ./sources.json:/app/sources.json:ro
+
+volumes:
+  actumonde-data:
