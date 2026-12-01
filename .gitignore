@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+cache.json
+cache.tmp
+.env
+*.zip
